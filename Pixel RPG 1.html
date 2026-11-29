@@ -418,7 +418,7 @@ else if(l=='vi'){R('#da251d',0,0,12,8);St(6,4.2,2.8,'#ffff00')}
 else{R('#fff',0,0,12,8);C(6,4,2.4,'#cd2e3a',PI,2*PI);C(6,4,2.4,'#0047a0',0,PI);R('#111',1,1,2,.8);R('#111',9,1,2,.8);R('#111',1,6.2,2,.8);R('#111',9,6.2,2,.8)}
 tg.strokeStyle='#000';tg.lineWidth=u*.9;tg.strokeRect(X,Y,12*u,8*u)}
 function tx(s,x,y,cl,sz){tg.font='700 '+sz*S+'px "Noto Sans KR","Malgun Gothic",sans-serif';tg.textAlign='center';tg.lineWidth=S*1.6;tg.lineJoin='round';tg.strokeStyle='#000';const X=(x-Math.round(cam))*S;tg.strokeText(s,X,y*S);tg.fillStyle=cl;tg.fillText(s,X,y*S)}
-/* 버전 규칙: 마지막 자리 99 다음 → 가운데 자리 +1 (V.0.0.99 → V.0.1.0), 가운데 자리 99.99 다음 → V.1.0.0 */const GAME_VER='V.0.1.74';(function(){const v=document.createElement('div');v.id='ver';v.textContent=GAME_VER;document.body.appendChild(v)})();function hud(){if(!DEV){if(P.rod&&(P.rd|0)<=0)toolBreak('rod');if(P.pick&&(P.pd|0)<=0)toolBreak('pick')}hbRender();$('hud').textContent=sym()+' '+dn()+'  Lv.'+P.lv+' · 코인 '+P.coins+'\nHP '+P.hp+'/'+P.mh+' · MP '+P.mp+'/'+P.mm+'\nEXP '+P.xp+'/'+P.lv*30+' · 공격력 '+P.atk+(DG.on&&DG.m[DG.f]&&DG.m[DG.f].hasKey?' · 🗝 열쇠':'')+buffTxt()+'\n♥ '+(DEV?'부활 무제한':'남은 부활 '+LV+'회')+' · 🗡 '+(P.wpn?P.wpn.n+' '+P.dur+'/'+wMax():'검 없음');
+/* 버전 규칙: 마지막 자리 99 다음 → 가운데 자리 +1 (V.0.0.99 → V.0.1.0), 가운데 자리 99.99 다음 → V.1.0.0 */const GAME_VER='V.0.1.76';(function(){const v=document.createElement('div');v.id='ver';v.textContent=GAME_VER;document.body.appendChild(v)})();function hud(){if(!DEV){if(P.rod&&(P.rd|0)<=0)toolBreak('rod');if(P.pick&&(P.pd|0)<=0)toolBreak('pick')}hbRender();$('hud').textContent=sym()+' '+dn()+'  Lv.'+P.lv+' · 코인 '+P.coins+'\nHP '+P.hp+'/'+P.mh+' · MP '+P.mp+'/'+P.mm+'\nEXP '+P.xp+'/'+P.lv*30+' · 공격력 '+P.atk+(DG.on&&DG.m[DG.f]&&DG.m[DG.f].hasKey?' · 🗝 열쇠':'')+buffTxt()+'\n♥ '+(DEV?'부활 무제한':'남은 부활 '+LV+'회')+' · 🗡 '+(P.wpn?P.wpn.n+' '+P.dur+'/'+wMax():'검 없음');
 const pr=[Math.min(kl.s,3)+'/3',Math.min(col,5)+'/5',Math.min(kl.k,2)+'/2',P.sword?'완료':'0/1',bk>=6?'완료':Math.min(bk,6)+'/6'];
 $('ms').textContent=qWin();
 const ts=$('toast');ts.style.display=msgT>0?'block':'none';ts.textContent=msg}
@@ -1538,7 +1538,7 @@ body.tc #mnu{display:block}
 body.tc:not(.mopen) #tb{display:none!important}
 body.tc.mopen #tb{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;top:calc(48px + env(safe-area-inset-top,0px))!important;width:min(250px,64vw)!important;max-height:calc(100dvh - 70px)!important;padding:8px!important;gap:6px!important;background:rgba(20,24,40,.97)!important;border:2px solid #5a6aa8;border-radius:8px;z-index:8!important}
 body.tc.mopen #tb button{height:36px!important;font-size:12px!important}
-body.tc #ms{font-size:14px;line-height:1.4;max-width:46vw;padding:5px 8px;top:min(calc(212px + env(safe-area-inset-top,0px)),calc(100vh - 110px));transform:none}
+body.tc #ms{font-size:14px;line-height:1.4;max-width:46vw;padding:5px 8px;top:min(calc(150px + env(safe-area-inset-top,0px)),calc(100vh - 110px));transform:none}/* V.0.1.75 모바일 퀘스트 창을 62px 위로 올렸어요 */
 body.tc #ip,body.tc #vp{top:calc(52px + env(safe-area-inset-top,0px))}
 body.tc #tc{--bh:58px}
 @media(max-width:560px){body.tc #tc{--bh:52px}}
@@ -1789,6 +1789,16 @@ if(lg){const b=lg.querySelector('[data-l="'+saved+'"]');if(b)b.classList.add('on
 try{if(typeof say=='function'){const _s=say;say=function(x){return _s(T(x))}}if(typeof toast=='function'){const _t=toast;toast=function(x){return _t(T(x))}}}catch(e){}
 ['alert','confirm','prompt'].forEach(k=>{try{const o=window[k];window[k]=function(m){const a=arguments;if(LANG!='ko'&&typeof m=='string')a[0]=T(m);return o.apply(window,a)}}catch(e){}});
 window.setGameLang=l=>{LANG=l;if(l!='ko')walk(document.body)};
+/* V.0.1.76 iOS 쉬운 시작: iOS 기기면 '어떤 기기?' 창을 건너뛰고, 언어는 한 번 고르면 다시 묻지 않아요. 캐릭터 설정 창에 홈 화면 추가 안내가 나와요. (새 문장은 6개 언어를 같이 등록) */
+addTr('📲 홈 화면에 추가하면 주소창 없이 전체화면으로 바로 열려요.',{en:'📲 Add to Home Screen to open the game fullscreen with no address bar.',ja:'📲 ホーム画面に追加すると、アドレスバーなしで全画面で開けます。',zh:'📲 添加到主屏幕后，可无地址栏全屏打开游戏。',th:'📲 เพิ่มลงในหน้าจอโฮมเพื่อเปิดเกมแบบเต็มจอโดยไม่มีแถบที่อยู่',vi:'📲 Thêm vào Màn hình chính để mở game toàn màn hình, không có thanh địa chỉ.'});
+addTr('홈 화면에 추가하는 방법',{en:'How to add to Home Screen',ja:'ホーム画面に追加する方法',zh:'如何添加到主屏幕',th:'วิธีเพิ่มลงในหน้าจอโฮม',vi:'Cách thêm vào Màn hình chính'});
+(function(){const ua=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1);
+ let had=false;try{had=!!localStorage.getItem(LS)}catch(e){}
+ if(had&&lg){setL(saved);lg.style.display='none'}
+ if(!isIOS)return;
+ const b=document.querySelector('.dvb[data-d="i"]');if(b)b.click();
+ try{if(!iosStandalone()){const bx=document.querySelector('#m .bx');if(bx){const d=document.createElement('div');d.id='iosadd';d.style.cssText='margin:10px 0 0;padding:8px 10px;border:1px solid #ffd24a;border-radius:8px;font-size:12px;line-height:1.5';d.innerHTML='<div>📲 홈 화면에 추가하면 주소창 없이 전체화면으로 바로 열려요.</div><button type="button" style="margin-top:6px;padding:8px 12px;font-size:13px">홈 화면에 추가하는 방법</button>';d.querySelector('button').onclick=()=>iosFsGuide();bx.insertBefore(d,bx.lastElementChild)}}}catch(e){}
+})();
 })();
 </script>
 </body></html>
