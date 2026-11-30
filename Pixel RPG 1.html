@@ -424,7 +424,7 @@ else{R('#fff',0,0,12,8);C(6,4,2.4,'#cd2e3a',PI,2*PI);C(6,4,2.4,'#0047a0',0,PI);R
 tg.strokeStyle='#000';tg.lineWidth=u*.9;tg.strokeRect(X,Y,12*u,8*u)}
 function tx(s,x,y,cl,sz){tg.font='700 '+sz*S+'px "Noto Sans KR","Malgun Gothic",sans-serif';tg.textAlign='center';tg.lineWidth=S*1.6;tg.lineJoin='round';tg.strokeStyle='#000';const X=(x-Math.round(cam))*S;tg.strokeText(s,X,y*S);tg.fillStyle=cl;tg.fillText(s,X,y*S)}
 /* V.0.2.17 'H: 집에 들어가기' · 'Q: …' · 'R: …에게 말 걸기' 같은 조작 안내 글자는 화면에 안 떠요 (이름·간판 글자는 그대로) */function ptx(){}
-/* 버전 규칙: 마지막 자리 99 다음 → 가운데 자리 +1 (V.0.0.99 → V.0.1.0), 가운데 자리 99.99 다음 → V.1.0.0 */const GAME_VER='V.0.2.23';(function(){const v=document.createElement('div');v.id='ver';v.textContent=GAME_VER;document.body.appendChild(v)})();function hud(){if(!DEV){if(P.rod&&(P.rd|0)<=0)toolBreak('rod');if(P.pick&&(P.pd|0)<=0)toolBreak('pick')}hbRender();$('hud').textContent=sym()+' '+dn()+'  Lv.'+P.lv+' · 코인 '+P.coins+'\nHP '+P.hp+'/'+P.mh+' · MP '+P.mp+'/'+P.mm+'\nEXP '+P.xp+'/'+P.lv*30+' · 공격력 '+P.atk+(DG.on&&DG.m[DG.f]&&DG.m[DG.f].hasKey?' · 🗝 열쇠':'')+buffTxt()+'\n♥ '+(DEV?'부활 무제한':'남은 부활 '+LV+'회')+' · 🗡 '+(P.wpn?P.wpn.n+' '+P.dur+'/'+wMax():'검 없음');
+/* 버전 규칙: 마지막 자리 99 다음 → 가운데 자리 +1 (V.0.0.99 → V.0.1.0), 가운데 자리 99.99 다음 → V.1.0.0 */const GAME_VER='V.0.2.24';(function(){const v=document.createElement('div');v.id='ver';v.textContent=GAME_VER;document.body.appendChild(v)})();function hud(){if(!DEV){if(P.rod&&(P.rd|0)<=0)toolBreak('rod');if(P.pick&&(P.pd|0)<=0)toolBreak('pick')}hbRender();$('hud').textContent=sym()+' '+dn()+'  Lv.'+P.lv+' · 코인 '+P.coins+'\nHP '+P.hp+'/'+P.mh+' · MP '+P.mp+'/'+P.mm+'\nEXP '+P.xp+'/'+P.lv*30+' · 공격력 '+P.atk+(DG.on&&DG.m[DG.f]&&DG.m[DG.f].hasKey?' · 🗝 열쇠':'')+buffTxt()+'\n♥ '+(DEV?'부활 무제한':'남은 부활 '+LV+'회')+' · 🗡 '+(P.wpn?P.wpn.n+' '+P.dur+'/'+wMax():'검 없음');
 const pr=[Math.min(kl.s,3)+'/3',Math.min(col,5)+'/5',Math.min(kl.k,2)+'/2',P.sword?'완료':'0/1',bk>=6?'완료':Math.min(bk,6)+'/6'];
 $('ms').textContent=qWin();
 const ts=$('toast');ts.style.display=msgT>0?'block':'none';ts.textContent=msg}
@@ -640,7 +640,7 @@ function leaveFx(){if(tf||!open||slp>0)return;tf=true;HK={};
    const cr=document.getElementById('c').getBoundingClientRect(),s=cr.width/320,hx=cr.left+(P.x-Math.round(cam))*s,hy=cr.top+(GY-14)*s,R1=fxMax(hx,hy);
    fxSet(hx,hy,0);tf=false;
    fxRun(hx,hy,0,R1,1200,k=>1-Math.pow(1-k,2),()=>{FXD.style.display='none'})}))})}
-window.houseResume=function(){if(open||tf||typeof P=='undefined'||!P||P.hp<=0||ended)return;try{msgT=0}catch(x){}/* V.0.2.23 집 안에서 이어할 때 '데이터를 불러왔어요' 안내 글자는 안 띄워요 */FXD.style.display='block';fxSet(0,0,0);enter();irisIn()};
+window.houseResume=function(){if(open||tf||typeof P=='undefined'||!P||P.hp<=0||ended)return;try{msgT=0;const ts=document.getElementById('toast');if(ts)ts.style.display='none'}catch(x){}/* V.0.2.23 집 안에서 이어할 때 '데이터를 불러왔어요' 안내 글자는 안 띄워요 */FXD.style.display='block';fxSet(0,0,0);enter();irisIn()};
 window.houseSt=function(){const sit=sc>=0&&CH[sc];return{open:open,x:sit?sit.cx:px,y:sit?sit.fy-9:py,f:fcx,mv:mv&&!sit,dr:dir,slp:slp>0}};
 window.houseEnter=enterFx;window.houseLeave=leaveFx;
 const KM={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
@@ -1364,7 +1364,7 @@ function apply(d){init();for(const k in P)if(k in d.P)P[k]=d.P[k];P.vx=0;P.vy=0;
  chg=null;ended=false;shopOn=false;qOn=false;keys={};hbK='';
  $$('m').style.display='none';$$('end').style.display='none';$$('trp').style.display='none';paused=false;try{startBgm()}catch(e){}
  try{const u=used();u.push(d.t);localStorage.setItem(TRK,JSON.stringify(u.slice(-30)))}catch(e){}
- say('데이터를 불러왔어요! 모험을 이어 가세요');hud()}
+ /* V.0.2.24 '데이터를 불러왔어요' 안내 글자는 안 띄워요 */hud()}
 function open(mode){trMode=mode;trWas=paused;paused=true;keys={};trConf=false;trMade=false;msg('');$$('trout').value='';$$('trO').style.display='none';$$('trin').value='';$$('trpin').value='';$$('trpin2').value='';
  $$('trnum').style.display='none';$$('trnum').textContent='';
  if(SV){$$('trpin').style.display='none';$$('trmk').textContent='지금 저장하고 코드 보기';$$('trcd').style.display='none';$$('trin').style.display='none';$$('trfb').style.display='none';
